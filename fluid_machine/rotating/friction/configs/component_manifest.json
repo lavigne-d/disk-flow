@@ -1,0 +1,12 @@
+{
+  "component_type": "friction_turbine",
+  "population": {
+    "count": 1
+  },
+  "configs": {
+    "geometry": "geometry.json",
+    "domain": "domain.json"
+  },
+  "geometry_handler": "fluid_machine.rotating.friction.constraints.resolve_geometry",
+  "domain_builder": "fluid_machine.rotating.friction.domain.build_domain"
+}

@@ -1,0 +1,99 @@
+{
+  "fields": {
+    "disk_radius": {
+      "type": "float",
+      "units": "m",
+      "role": "input",
+      "include": true,
+      "value": [0.02, 0.30],
+      "description": "Outer radius of both disks"
+    },
+    "disk_thickness": {
+      "type": "float",
+      "units": "m",
+      "role": "input",
+      "include": true,
+      "value": [0.001, 0.02],
+      "description": "Axial thickness of each disk"
+    },
+    "disk_gap": {
+      "type": "float",
+      "units": "m",
+      "role": "input",
+      "include": true,
+      "value": [0.0005, 0.01],
+      "description": "Axial spacing between facing surfaces of the two disks (fluid gap)"
+    },
+    "inlet_hole_radius": {
+      "type": "float",
+      "units": "m",
+      "role": "input",
+      "include": true,
+      "value": [0.002, 0.05],
+      "description": "Radius of the central hole in the top disk (axial inlet)",
+      "constraints": [
+        { "operator": "<", "ref": "disk_radius" }
+      ]
+    },
+    "wall_gap": {
+      "type": "float",
+      "units": "m",
+      "role": "input",
+      "include": true,
+      "value": [0.001, 0.05],
+      "description": "Radial clearance between disk rim and housing inner wall"
+    },
+    "max_element_size": {
+      "type": "float",
+      "units": "m",
+      "role": "input",
+      "include": true,
+      "value": [0.0005, 0.005],
+      "description": "NETGEN max element size for the tet mesh"
+    },
+    "min_element_size": {
+      "type": "float",
+      "units": "m",
+      "role": "input",
+      "include": true,
+      "value": [0.00005, 0.001],
+      "description": "NETGEN min element size for the tet mesh"
+    },
+    "housing_inner_radius": {
+      "type": "float",
+      "units": "m",
+      "role": "output",
+      "include": true,
+      "description": "Inner radius of the housing wall (disk_radius + wall_gap)",
+      "calculator": "fluid_machine.rotating.friction.constraints.calc_housing_inner_radius"
+    },
+    "total_axial_height": {
+      "type": "float",
+      "units": "m",
+      "role": "output",
+      "include": true,
+      "description": "Total axial extent of the fluid domain (2 * disk_thickness + disk_gap)",
+      "calculator": "fluid_machine.rotating.friction.constraints.calc_total_axial_height"
+    }
+  },
+  "constraints": [
+    {
+      "expr": "disk_radius - inlet_hole_radius",
+      "operator": ">",
+      "threshold": 0.005,
+      "description": "At least 5 mm of annular shear area must exist between hole edge and disk rim"
+    },
+    {
+      "expr": "disk_gap / min_element_size",
+      "operator": ">",
+      "threshold": 3.0,
+      "description": "The fluid gap must be resolved with at least 3 cells across its height"
+    },
+    {
+      "expr": "max_element_size / min_element_size",
+      "operator": ">",
+      "threshold": 1.0,
+      "description": "Max element size must be >= min element size"
+    }
+  ]
+}

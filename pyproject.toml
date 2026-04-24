@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "disk-flow"
+version = "0.0.1"
+description = "Two-disk Tesla-style friction turbine geometry + mesh (SALOME driver, dev sandbox)."
+requires-python = ">=3.10"
+dependencies = ["jinja2>=3"]
+
+[tool.setuptools.packages.find]
+include = ["fluid_machine*"]

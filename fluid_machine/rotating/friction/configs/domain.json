@@ -1,0 +1,53 @@
+{
+  "regions": {
+    "fluid": {
+      "type": "fluid",
+      "description": "Fluid volume: housing interior minus both disks"
+    }
+  },
+  "patches": {
+    "inlet": {
+      "type": "patch",
+      "description": "Axial inlet through the hole in the top disk (top face, r < inlet_hole_radius)"
+    },
+    "outlet": {
+      "type": "patch",
+      "description": "Radial outlet at the housing outer cylindrical surface (r = housing_inner_radius)"
+    },
+    "disk_top_face": {
+      "type": "wall",
+      "description": "Bottom face of the top disk (upper shear surface over the gap)"
+    },
+    "disk_bottom_face": {
+      "type": "wall",
+      "description": "Top face of the bottom disk (lower shear surface over the gap)"
+    },
+    "disk_top_rim": {
+      "type": "wall",
+      "description": "Outer rim of the top disk (r = disk_radius, upper band)"
+    },
+    "disk_bottom_rim": {
+      "type": "wall",
+      "description": "Outer rim of the bottom disk (r = disk_radius, lower band)"
+    },
+    "disk_top_hole": {
+      "type": "wall",
+      "description": "Inner hole wall of the top disk (r = inlet_hole_radius)"
+    },
+    "housing_top": {
+      "type": "wall",
+      "description": "Top cap of the housing, annulus disk_radius < r < housing_inner_radius"
+    },
+    "housing_bottom": {
+      "type": "wall",
+      "description": "Bottom cap of the housing, annulus disk_radius < r < housing_inner_radius"
+    }
+  },
+  "mesh": {
+    "algorithm": "NETGEN_1D2D3D",
+    "fineness": 3,
+    "second_order": false,
+    "optimize": true,
+    "export_format": "MED"
+  }
+}
